@@ -1,0 +1,499 @@
+:root {
+  --bg: #33304a;
+  --bg2: #3d3958;
+  --face: #4d4770;
+  --edge: #6f6796;
+  --edge-hi: #948cb8;
+  --ink: #f7f6ff;
+  --ink-dim: #b8b2d4;
+  --gold: #ffd23a;
+  --red: #d8382c;
+  --lime: #7ee84f;
+  --ember: #ff6a1e;
+  --mono: ui-monospace, "SF Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.45;
+  overscroll-behavior: none;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 100dvh;
+}
+
+/* ---------- chrome ---------- */
+
+#topbar,
+#footbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  background: var(--bg2);
+  border-bottom: 2px solid var(--edge);
+  user-select: none;
+  flex: 0 0 auto;
+}
+
+#footbar {
+  border-bottom: 0;
+  border-top: 2px solid var(--edge);
+  color: var(--ink-dim);
+  font-size: 11px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.tag {
+  color: var(--ink-dim);
+  font-size: 11px;
+  border-left: 1px solid var(--edge);
+  padding-left: 10px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.tb {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  background: var(--face);
+  border: 2px solid var(--edge);
+  border-right-color: #241f30;
+  border-bottom-color: #241f30;
+  padding: 3px 9px;
+  cursor: pointer;
+}
+
+.tb:hover {
+  background: var(--edge);
+}
+
+.tb:active {
+  border-color: #241f30;
+  border-right-color: var(--edge-hi);
+  border-bottom-color: var(--edge-hi);
+}
+
+/* ---------- stage ---------- */
+
+#stage {
+  flex: 1 1 auto;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  min-height: 0;
+  background: radial-gradient(circle at 50% 30%, #4d4870 0%, #35314e 70%);
+}
+
+#field {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 3px solid #0c0913;
+  box-shadow:
+    0 0 0 2px var(--edge),
+    0 14px 40px rgba(0, 0, 0, 0.55);
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* ---------- fire control ---------- */
+
+#fire-control {
+  flex: 0 0 auto;
+  background: var(--bg2);
+  border-top: 2px solid var(--edge);
+  padding: 8px 12px;
+}
+
+.fc-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.fc-who {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 168px;
+}
+
+.fc-chip {
+  width: 26px;
+  height: 8px;
+  background: var(--red);
+  border: 1px solid #0c0913;
+}
+
+.fc-chip[data-player='1'] {
+  background: var(--lime);
+}
+
+.fc-name {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+
+.fc-last {
+  font-size: 10px;
+  color: var(--ink-dim);
+}
+
+.fc-groups {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  flex: 1 1 auto;
+}
+
+.fc-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.fc-label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--ink-dim);
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.fc-label span {
+  color: var(--edge-hi);
+  font-size: 9px;
+}
+
+.fc-row {
+  display: flex;
+  gap: 3px;
+  align-items: stretch;
+}
+
+.step {
+  font-family: var(--mono);
+  font-size: 11px;
+  min-width: 34px;
+  padding: 5px 4px;
+  color: var(--ink);
+  background: var(--face);
+  border: 2px solid var(--edge);
+  border-right-color: #1b1725;
+  border-bottom-color: #1b1725;
+  cursor: pointer;
+}
+
+.step.fine {
+  color: var(--gold);
+}
+
+.step:hover:not(:disabled) {
+  background: var(--edge);
+}
+
+.step:active:not(:disabled) {
+  border-color: #1b1725;
+  border-right-color: var(--edge-hi);
+  border-bottom-color: var(--edge-hi);
+}
+
+.fc-value {
+  font-family: var(--mono);
+  font-size: 15px;
+  width: 78px;
+  padding: 3px 6px;
+  text-align: right;
+  color: #100c18;
+  background: #cfd6e4;
+  border: 2px solid #1b1725;
+}
+
+.fc-value:focus {
+  outline: 2px solid var(--gold);
+}
+
+.fc-fire {
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  padding: 12px 26px;
+  color: #1a1208;
+  background: var(--gold);
+  border: 3px solid #7a5c00;
+  border-right-color: #ffe98a;
+  border-bottom-color: #ffe98a;
+  cursor: pointer;
+}
+
+.fc-fire:hover:not(:disabled) {
+  background: #ffe06a;
+}
+
+.fc-fire:active:not(:disabled) {
+  border-color: #ffe98a;
+  border-right-color: #7a5c00;
+  border-bottom-color: #7a5c00;
+}
+
+.is-locked {
+  opacity: 0.45;
+}
+
+.is-locked .fc-fire {
+  background: var(--face);
+  color: var(--ink-dim);
+  border-color: #1b1725;
+}
+
+/* ---------- dialogs ---------- */
+
+.dialog-layer {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 17, 30, 0.5);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  z-index: 20;
+}
+
+/* An author `display` rule beats the UA sheet's `[hidden] { display: none }`,
+   so without this the layer stays on screen full-viewport, veiling the page and
+   swallowing every pointer event - canvas, panel and topbar alike. */
+.dialog-layer[hidden] {
+  display: none;
+}
+
+.dialog {
+  width: min(460px, 100%);
+  max-height: 86dvh;
+  overflow: auto;
+  background: var(--bg2);
+  border: 3px solid var(--edge);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+}
+
+.dialog.is-wide {
+  width: min(560px, 100%);
+}
+
+.dialog-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 10px;
+  background: var(--edge);
+  color: #100c18;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  font-size: 12px;
+}
+
+.dialog-x {
+  font-family: var(--mono);
+  background: var(--face);
+  color: var(--ink);
+  border: 2px solid #1b1725;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.dialog-body {
+  padding: 14px;
+}
+
+.dialog-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 0 14px 14px;
+  flex-wrap: wrap;
+}
+
+.dialog-btn {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  padding: 8px 14px;
+  color: var(--ink);
+  background: var(--face);
+  border: 2px solid var(--edge);
+  border-right-color: #1b1725;
+  border-bottom-color: #1b1725;
+  cursor: pointer;
+}
+
+.dialog-btn:hover {
+  background: var(--edge);
+}
+
+.dialog-btn.is-primary {
+  background: var(--gold);
+  color: #1a1208;
+  border-color: #7a5c00;
+  border-right-color: #ffe98a;
+  border-bottom-color: #ffe98a;
+  font-weight: 700;
+}
+
+.dialog-btn.is-primary:hover {
+  background: #ffe06a;
+}
+
+/* ---------- dialog content ---------- */
+
+.cfg fieldset {
+  border: 2px solid var(--edge);
+  margin: 0 0 12px;
+  padding: 8px 10px 10px;
+}
+
+.cfg legend {
+  padding: 0 6px;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+.cfg-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 6px 0;
+}
+
+.cfg-row > span {
+  color: var(--ink-dim);
+  font-size: 11px;
+}
+
+.cfg select {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink);
+  background: var(--face);
+  border: 2px solid var(--edge);
+  padding: 4px 6px;
+  min-width: 210px;
+}
+
+.cfg-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.cfg-check input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--gold);
+}
+
+.help h3 {
+  margin: 14px 0 4px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+
+.help p,
+.help li {
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.help .lede {
+  color: var(--ink);
+  border-left: 3px solid var(--gold);
+  padding-left: 10px;
+}
+
+.help ul {
+  padding-left: 18px;
+  margin: 4px 0;
+}
+
+.help .k {
+  display: inline-block;
+  min-width: 16px;
+  text-align: center;
+  padding: 0 4px;
+  background: var(--face);
+  border: 1px solid var(--edge-hi);
+  font-size: 11px;
+}
+
+.title-card .lede,
+.result .big {
+  font-size: 13px;
+  margin: 0 0 10px;
+}
+
+.meta {
+  color: var(--ink-dim);
+  font-size: 11px;
+}
+
+.result .big {
+  color: var(--gold);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 720px) {
+  .fc-inner {
+    gap: 10px;
+  }
+  .fc-who {
+    min-width: 100%;
+  }
+  .step {
+    min-width: 28px;
+    font-size: 10px;
+  }
+  .fc-value {
+    width: 64px;
+    font-size: 13px;
+  }
+  #footbar {
+    display: none;
+  }
+}
