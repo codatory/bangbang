@@ -1,6 +1,7 @@
 # Bang! Bang! — a 1990 duel, rebuilt
 
-**▶ Play it now: <https://codatory.github.io/bangbang/>**
+**▶ Play it now: <https://www.codatory.page/bangbang/>**
+(alias <https://codatory.github.io/bangbang/> redirects there)
 
 A modern remake of **Bang! Bang!** (1990) by David B. Lutton II: two fixed cannons,
 one cannonball a turn, one direct hit to win the round, and a wind that never
