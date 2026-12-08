@@ -62,6 +62,7 @@ body {
   color: var(--gold);
   font-weight: 700;
   letter-spacing: 0.14em;
+  white-space: nowrap;
 }
 
 .tag {
@@ -86,6 +87,8 @@ body {
   border-bottom-color: #241f30;
   padding: 3px 9px;
   cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
 }
 
 .tb:hover {
@@ -106,6 +109,10 @@ body {
   place-items: center;
   padding: 12px;
   min-height: 0;
+  min-width: 0;
+  /* Safety net: if the canvas ever outgrows its box it must be clipped here
+     rather than painted over the fire control below it. */
+  overflow: hidden;
   background: radial-gradient(circle at 50% 30%, #4d4870 0%, #35314e 70%);
 }
 
@@ -478,22 +485,86 @@ body {
   letter-spacing: 0.06em;
 }
 
+/* Every button here is a game control; without this, double-tap-to-zoom adds a
+   ~300 ms delay and a stray pinch can knock the layout around mid-turn. */
+.step,
+.fc-fire,
+.dialog-btn,
+.dialog-x {
+  touch-action: manipulation;
+}
+
 @media (max-width: 720px) {
+  #topbar {
+    padding: 5px 8px;
+    gap: 6px;
+    /* Four buttons plus the wordmark do not fit a 390 px phone on one line;
+       portrait has the vertical room, so let the bar wrap instead of clipping. */
+    flex-wrap: wrap;
+  }
+  .tag {
+    display: none;
+  }
+  #stage {
+    padding: 6px;
+  }
   .fc-inner {
-    gap: 10px;
+    gap: 8px 12px;
   }
   .fc-who {
     min-width: 100%;
+    gap: 1px;
+  }
+  .fc-last {
+    font-size: 9px;
+  }
+  .fc-groups {
+    gap: 10px;
   }
   .step {
     min-width: 28px;
     font-size: 10px;
   }
   .fc-value {
-    width: 64px;
+    width: 62px;
     font-size: 13px;
+  }
+  .fc-fire {
+    padding: 10px 18px;
+    font-size: 14px;
   }
   #footbar {
     display: none;
+  }
+}
+
+/* Phones held sideways: height is the scarce axis, so drop the hint strip even
+   though the viewport is wide. */
+@media (max-height: 520px) {
+  #footbar {
+    display: none;
+  }
+}
+
+/* Touch devices need thumb-sized controls. Keyed off the pointer, not the
+   viewport width, so a small laptop keeps the compact layout and a phone gets
+   the larger one even in landscape. */
+@media (pointer: coarse) {
+  .step {
+    min-width: 40px;
+    min-height: 40px;
+    font-size: 12px;
+  }
+  .fc-value {
+    min-height: 40px;
+  }
+  .fc-fire {
+    min-height: 48px;
+  }
+  .tb {
+    padding: 7px 12px;
+  }
+  .dialog-btn {
+    padding: 11px 16px;
   }
 }

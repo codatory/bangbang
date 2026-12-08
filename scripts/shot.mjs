@@ -20,7 +20,8 @@ const chrome = spawn(
     '--no-sandbox',
     '--hide-scrollbars',
     `--remote-debugging-port=${port}`,
-    '--window-size=1400,900',
+    `--window-size=${process.env.BB_WINDOW ?? '1400,900'}`,
+    ...(process.env.BB_DSF ? [`--force-device-scale-factor=${process.env.BB_DSF}`] : []),
     'about:blank',
   ],
   { stdio: 'ignore' },
@@ -82,6 +83,18 @@ ws.onmessage = ((prev) => (m) => {
 })(ws.onmessage);
 
 await send('Page.enable');
+if (process.env.BB_MOBILE) {
+  // Real touch emulation, so `pointer: coarse` and the mobile media queries
+  // actually apply instead of being tested as a desktop window.
+  const [w, h] = (process.env.BB_WINDOW ?? '390,844').split(',').map(Number);
+  await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+  await send('Emulation.setDeviceMetricsOverride', {
+    width: w,
+    height: h,
+    deviceScaleFactor: Number(process.env.BB_DSF ?? 2),
+    mobile: true,
+  });
+}
 await send('Page.navigate', { url });
 await sleep(1600);
 

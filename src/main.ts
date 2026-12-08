@@ -98,9 +98,13 @@ export class App {
       onCommand: (cmd) => this.handleCommand(cmd),
     });
 
-    const onResize = () => this.layout();
-    window.addEventListener('resize', onResize);
-    onResize();
+    this.layout();
+    // The panel's height decides how much room the stage has, and it changes
+    // with wrapping and orientation, so watch the stage itself rather than
+    // trusting window resizes - that is what kept the canvas from painting over
+    // the fire control in landscape.
+    const observer = new ResizeObserver(() => this.layout());
+    observer.observe(document.getElementById('stage')!);
 
     this.bindChrome();
     this.syncPanel();
@@ -116,8 +120,13 @@ export class App {
 
   private layout(): void {
     const stage = document.getElementById('stage')!;
-    const pad = 24;
-    this.renderer.resize(stage.clientWidth - pad, stage.clientHeight - pad);
+    const cs = getComputedStyle(stage);
+    const padX = Number.parseFloat(cs.paddingLeft) + Number.parseFloat(cs.paddingRight);
+    const padY = Number.parseFloat(cs.paddingTop) + Number.parseFloat(cs.paddingBottom);
+    this.renderer.resize(
+      Math.max(160, stage.clientWidth - padX),
+      Math.max(100, stage.clientHeight - padY),
+    );
   }
 
   private bindChrome(): void {
